@@ -10,7 +10,7 @@ window.LazyTools = (function () {
       canvas.height = h * dpr
       canvas.style.width = w + 'px'
       canvas.style.height = h + 'px'
-      ctx.scale(dpr, dpr)
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
     },
     clearRect(ctx, x, y, w, h) {
       ctx.clearRect(x, y, w, h)
