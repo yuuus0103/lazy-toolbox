@@ -45,7 +45,16 @@
       "Bash(rm -rf \"F:/Cursor/program/01/.claude/skills/impeccable\")",
       "Bash(mv \"F:/Cursor/program/01/.claude/skills/impeccable_skill\" \"F:/Cursor/program/01/.claude/skills/impeccable\")",
       "Skill(impeccable)",
-      "Bash(node .claude/skills/impeccable/scripts/load-context.mjs)"
+      "Bash(node .claude/skills/impeccable/scripts/load-context.mjs)",
+      "Bash(python -m http.server 1818)",
+      "Bash(ipconfig)",
+      "Bash(awk '{print $NF}')",
+      "Bash(findstr /C:\"IPv4\")",
+      "Bash(python *)",
+      "Bash(npx surge *)",
+      "Bash(git init *)",
+      "Bash(git add *)",
+      "Bash(git commit *)"
     ]
   }
 }
