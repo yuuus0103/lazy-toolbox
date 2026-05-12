@@ -30,7 +30,9 @@
       "Bash(python -m http.server 9090)",
       "Bash(python -m http.server 9999)",
       "Bash(python -m http.server 8888)",
-      "Bash(python -m http.server 7777)"
+      "Bash(python -m http.server 7777)",
+      "Bash(python -m http.server 6666)",
+      "Bash(python -m http.server 5555)"
     ]
   }
 }

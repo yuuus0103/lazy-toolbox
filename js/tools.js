@@ -54,10 +54,17 @@ window.Tools = (function () {
       ctx.fillStyle = '#fff'; ctx.fill()
       ctx.fillStyle = '#1a1a2e'; ctx.font = 'bold 12px sans-serif'
       ctx.textAlign = 'center'; ctx.fillText('🎡', cx, cy + 5)
-      // 指针三角 — 画在轮盘正上方
-      ctx.fillStyle = '#e94560'
-      ctx.beginPath(); ctx.moveTo(cx, cy - r - 12); ctx.lineTo(cx - 10, cy - r + 4); ctx.lineTo(cx + 10, cy - r + 4); ctx.closePath(); ctx.fill()
-      ctx.strokeStyle = '#fff'; ctx.lineWidth = 1; ctx.stroke()
+      // 指针 — 倒三角，轮盘正上方
+      var px = cx, py = cy - r - 4
+      ctx.save()
+      ctx.shadowColor = 'rgba(0,0,0,0.4)'; ctx.shadowBlur = 6
+      var grad = ctx.createLinearGradient(px, py - 16, px, py)
+      grad.addColorStop(0, '#ff6b81'); grad.addColorStop(1, '#e94560')
+      ctx.fillStyle = grad
+      ctx.beginPath(); ctx.moveTo(px, py + 6); ctx.lineTo(px - 12, py - 10); ctx.lineTo(px + 12, py - 10); ctx.closePath(); ctx.fill()
+      ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0
+      ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; ctx.stroke()
+      ctx.restore()
     },
 
     spin() {
