@@ -113,12 +113,13 @@ body {
 .btn-sm.active { background: var(--accent); color: #fff; border-color: var(--accent) }
 
 /* ========== 转盘 ========== */
-.wheel-container { position: relative; display: flex; justify-content: center }
-#wheel-canvas { border-radius: 50%; box-shadow: var(--shadow) }
+.wheel-container { position: relative; display: flex; justify-content: center; width: 350px; margin: 0 auto }
 .wheel-pointer {
-  position: absolute; top: -8px; left: 50%; transform: translateX(-50%);
+  position: absolute; top: -10px; left: 50%; transform: translateX(-50%);
   font-size: 32px; color: var(--accent); filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5)); z-index: 2;
+  line-height: 1;
 }
+#wheel-canvas { border-radius: 50%; box-shadow: var(--shadow) }
 .option-list { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center }
 .option-chip {
   display: inline-flex; align-items: center; gap: 4px;
@@ -164,12 +165,12 @@ body {
 }
 .answer-book.opened .answer-book-inner { transform: rotateY(-150deg) }
 .answer-book-cover, .answer-book-page {
-  position: absolute; inset: 0; backface-visibility: hidden; border-radius: 10px;
+  position: absolute; inset: 0; border-radius: 10px;
   display: flex; align-items: center; justify-content: center;
-  box-shadow: var(--shadow); font-size: 48px;
+  box-shadow: var(--shadow);
 }
-.answer-book-cover { background: var(--accent); color: #fff; transform-origin: left center }
-.answer-book-page { background: var(--bg-card); font-size: 22px; font-weight: bold; padding: 20px; text-align: center }
+.answer-book-cover { background: var(--accent); color: #fff; font-size: 48px; backface-visibility: hidden; transform-origin: left center }
+.answer-book-page { background: var(--bg-card); font-size: 22px; font-weight: bold; padding: 20px; text-align: center; backface-visibility: visible }
 
 /* ========== 抛硬币 ========== */
 .coin-container { display: flex; justify-content: center; padding: 40px 0 }
