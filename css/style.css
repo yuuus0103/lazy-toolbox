@@ -101,9 +101,12 @@ body {
   background: var(--accent); color: #fff; font-size: 16px; font-weight: 600;
   cursor: pointer; transition: all 0.2s; box-shadow: var(--glow);
 }
-.btn-primary:hover { transform: translateY(-2px); filter: brightness(1.1) }
+.btn-primary:hover { transform: translateY(-2px); background: color-mix(in oklch, var(--accent), white 15%) }
 .btn-primary:active { transform: scale(0.97) }
 .btn-primary:disabled { opacity: 0.5; pointer-events: none }
+.btn-primary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px }
+.tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
 .btn-sm {
   padding: 6px 14px; border: 1px solid var(--border); border-radius: 10px;
   background: var(--bg-card2); color: var(--text); font-size: 13px;
@@ -296,12 +299,15 @@ body {
 
 /* ========== 午夜彩蛋 ========== */
 .midnight-mode {
-  --bg: #0a0a0a;
-  --bg-card: #1a0a1a;
-  --text: #c0c;
-  --text-dim: #606;
-  --accent: #f0f;
-  --accent2: #606;
+  --bg: oklch(0.08 0.02 330);
+  --bg-card: oklch(0.12 0.04 330);
+  --text: oklch(0.75 0.15 330);
+  --text-dim: oklch(0.4 0.08 330);
+  --accent: oklch(0.6 0.25 330);
+  --accent2: oklch(0.3 0.08 330);
+  --border: oklch(0.3 0.04 330 / 0.4);
+  --shadow: 0 4px 24px oklch(0 0 0 / 0.5);
+  --glow: 0 0 20px oklch(0.6 0.25 330 / 0.4);
 }
 .midnight-mode .tab-icon { filter: hue-rotate(260deg) }
 .midnight-mode body { font-family: 'Papyrus', 'SimSun', fantasy }

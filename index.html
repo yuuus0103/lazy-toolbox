@@ -13,23 +13,23 @@
 <body>
 
 <header id="tab-bar">
-  <button class="tab active" data-tool="wheel" onclick="window.App.switchTool('wheel')">
-    <span class="tab-icon">🎡</span><span class="tab-label">幸运转盘</span>
+  <button class="tab active" data-tool="wheel" onclick="window.App.switchTool('wheel')" role="tab" aria-selected="true" aria-label="幸运转盘">
+    <span class="tab-icon" aria-hidden="true">🎡</span><span class="tab-label">幸运转盘</span>
   </button>
-  <button class="tab" data-tool="fortune" onclick="window.App.switchTool('fortune')">
-    <span class="tab-icon">🎴</span><span class="tab-label">今日运势</span>
+  <button class="tab" data-tool="fortune" onclick="window.App.switchTool('fortune')" role="tab" aria-selected="false" aria-label="今日运势">
+    <span class="tab-icon" aria-hidden="true">🎴</span><span class="tab-label">今日运势</span>
   </button>
-  <button class="tab" data-tool="answer" onclick="window.App.switchTool('answer')">
-    <span class="tab-icon">📖</span><span class="tab-label">答案之书</span>
+  <button class="tab" data-tool="answer" onclick="window.App.switchTool('answer')" role="tab" aria-selected="false" aria-label="答案之书">
+    <span class="tab-icon" aria-hidden="true">📖</span><span class="tab-label">答案之书</span>
   </button>
-  <button class="tab" data-tool="coin" onclick="window.App.switchTool('coin')">
-    <span class="tab-icon">🪙</span><span class="tab-label">抛硬币</span>
+  <button class="tab" data-tool="coin" onclick="window.App.switchTool('coin')" role="tab" aria-selected="false" aria-label="抛硬币">
+    <span class="tab-icon" aria-hidden="true">🪙</span><span class="tab-label">抛硬币</span>
   </button>
-  <button class="tab" data-tool="dice" onclick="window.App.switchTool('dice')">
-    <span class="tab-icon">🎲</span><span class="tab-label">掷骰子</span>
+  <button class="tab" data-tool="dice" onclick="window.App.switchTool('dice')" role="tab" aria-selected="false" aria-label="掷骰子">
+    <span class="tab-icon" aria-hidden="true">🎲</span><span class="tab-label">掷骰子</span>
   </button>
-  <button class="tab" data-tool="random" onclick="window.App.switchTool('random')">
-    <span class="tab-icon">🔢</span><span class="tab-label">随机数</span>
+  <button class="tab" data-tool="random" onclick="window.App.switchTool('random')" role="tab" aria-selected="false" aria-label="随机数">
+    <span class="tab-icon" aria-hidden="true">🔢</span><span class="tab-label">随机数</span>
   </button>
 </header>
 

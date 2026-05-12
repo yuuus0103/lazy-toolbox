@@ -40,7 +40,12 @@
       "Bash(python -m http.server 1112)",
       "Bash(python -m http.server 1313)",
       "Bash(python -m http.server 1414)",
-      "Bash(python -m http.server 1515)"
+      "Bash(python -m http.server 1515)",
+      "Bash(python -m http.server 1616)",
+      "Bash(rm -rf \"F:/Cursor/program/01/.claude/skills/impeccable\")",
+      "Bash(mv \"F:/Cursor/program/01/.claude/skills/impeccable_skill\" \"F:/Cursor/program/01/.claude/skills/impeccable\")",
+      "Skill(impeccable)",
+      "Bash(node .claude/skills/impeccable/scripts/load-context.mjs)"
     ]
   }
 }
