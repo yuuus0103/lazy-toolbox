@@ -28,7 +28,8 @@
       "Bash(curl -s http://localhost:8080/js/shared.js?v=2)",
       "Bash(taskkill //F //IM \"python.exe\")",
       "Bash(python -m http.server 9090)",
-      "Bash(python -m http.server 9999)"
+      "Bash(python -m http.server 9999)",
+      "Bash(python -m http.server 8888)"
     ]
   }
 }

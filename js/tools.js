@@ -86,7 +86,9 @@ window.Tools = (function () {
             var opts = self.options
             var sliceAngle = (Math.PI * 2) / opts.length
             var normalized = ((self._angle % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2)
-            var idx = Math.floor((Math.PI * 2 - normalized + sliceAngle / 2) / sliceAngle) % opts.length
+            // 指针在顶部(Canvas角度=-PI/2≡3PI/2)，计算指针指向的扇区
+            var pointerAngle = (3 * Math.PI / 2 - normalized + Math.PI * 2) % (Math.PI * 2)
+            var idx = Math.floor((pointerAngle + sliceAngle / 2) / sliceAngle) % opts.length
             var result = opts[idx]
             $.particles.emit(self._canvas, 30)
             if (navigator.vibrate) navigator.vibrate([30, 50, 30])
