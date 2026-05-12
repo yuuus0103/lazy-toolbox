@@ -1,0 +1,10 @@
+{
+  "description": "懒人娱乐工具箱",
+  "packOptions": { "ignore": [] },
+  "setting": { "urlCheck": true, "es6": true, "postcss": true, "minified": true },
+  "compileType": "miniprogram",
+  "appid": "your-appid-here",
+  "projectname": "lazy-toolbox",
+  "libVersion": "3.3.4",
+  "condition": {}
+}

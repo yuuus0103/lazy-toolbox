@@ -1,0 +1,98 @@
+/* 主题变量 */
+.theme-dark { --bg:#1a1a2e; --bg2:#16213e; --text:#e0e0e0; --text2:#888; --accent:#e94560; --accent2:#0f3460; --border:rgba(255,255,255,0.1); --shadow:0 4px 20px rgba(0,0,0,0.4) }
+.theme-light { --bg:#f5f5f5; --bg2:#fff; --text:#333; --text2:#999; --accent:#e94560; --accent2:#3b82f6; --border:rgba(0,0,0,0.1); --shadow:0 4px 20px rgba(0,0,0,0.08) }
+.theme-cyber { --bg:#0d0221; --bg2:#150533; --text:#0ff; --text2:#0aa; --accent:#ff0055; --accent2:#0ff; --border:rgba(0,255,255,0.2); --shadow:0 0 20px rgba(0,255,255,0.1) }
+.theme-paper { --bg:#fdf6e3; --bg2:#fcf0d9; --text:#5b4636; --text2:#a09080; --accent:#8b4513; --accent2:#cd853f; --border:rgba(0,0,0,0.08); --shadow:0 2px 10px rgba(0,0,0,0.06) }
+
+.container { background:var(--bg); color:var(--text); min-height:100vh; display:flex; flex-direction:column; padding-bottom:60px }
+
+/* Tab Bar */
+.tab-bar { display:flex; padding:8px; background:var(--bg2); white-space:nowrap; border-bottom:1px solid var(--border) }
+.tab { display:inline-flex; flex-direction:column; align-items:center; padding:6px 10px; border-radius:10px; color:var(--text2); font-size:24px; margin-right:4px }
+.tab.active { background:var(--accent); color:#fff }
+.tab-label { font-size:10px }
+
+/* Tool Panel */
+.tool-panel { flex:1; display:flex; flex-direction:column; align-items:center; padding:20px 16px; gap:16px }
+
+/* Buttons */
+.btn-main { width:200px; padding:12px; border-radius:14px; background:var(--accent); color:#fff; font-size:16px; font-weight:600; border:none; text-align:center }
+.btn-sub { padding:8px 16px; border-radius:10px; background:var(--bg2); color:var(--text); font-size:13px; border:1px solid var(--border); text-align:center }
+.btn-sub.active { background:var(--accent); color:#fff; border-color:var(--accent) }
+
+/* Wheel */
+.wheel-canvas { width:300px; height:300px }
+
+/* Chips */
+.chip-row { display:flex; flex-wrap:wrap; gap:6px; justify-content:center }
+.chip { background:rgba(255,255,255,0.06); padding:4px 10px; border-radius:12px; font-size:13px; display:flex; align-items:center; gap:4px }
+.chip-del { color:var(--text2); font-size:16px }
+
+/* Fortune Card */
+.card { width:240px; height:300px; perspective:600px }
+.card-front, .card-back { position:absolute; width:100%; height:100%; backface-visibility:hidden; border-radius:16px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; padding:20px; box-shadow:var(--shadow); transition:transform 0.6s }
+.card-front { background:var(--bg2); transform:rotateY(0deg) }
+.card-back { background:var(--bg2); transform:rotateY(180deg) }
+.card.flipped .card-front { transform:rotateY(180deg) }
+.card.flipped .card-back { transform:rotateY(0deg) }
+
+/* Answer Book */
+.answer-book { width:220px; height:140px; position:relative }
+.ab-cover { position:absolute; inset:0; background:var(--accent); color:#fff; font-size:48px; display:flex; align-items:center; justify-content:center; border-radius:14px; box-shadow:var(--shadow); transition:all 0.4s }
+.ab-page { position:absolute; inset:0; background:var(--bg2); display:flex; align-items:center; justify-content:center; border-radius:14px; font-size:22px; font-weight:bold; opacity:0; transform:scale(1.1); transition:all 0.4s }
+.answer-book.opened .ab-cover { opacity:0; transform:scale(0.9) }
+.answer-book.opened .ab-page { opacity:1; transform:scale(1) }
+
+/* Coin */
+.coin { width:100px; height:100px; border-radius:50%; background:linear-gradient(135deg,#ffd700,#daa520); margin:20px auto; box-shadow:0 4px 20px rgba(255,215,0,0.3); transition:transform 0.3s }
+.coin.flipping { animation:flip 0.8s ease-out }
+.coin.heads { transform:rotateY(0) }
+.coin.tails { transform:rotateY(180deg) }
+.coin-stats { display:flex; gap:24px; font-size:16px }
+@keyframes flip {
+  0%{transform:translateY(0) rotateX(0) rotateY(0)}
+  20%{transform:translateY(-80px) rotateX(720deg)}
+  100%{transform:translateY(0) rotateX(1440deg) rotateY(1440deg)}
+}
+
+/* Dice */
+.dice-row { display:flex; gap:12px }
+.dice-cube { width:60px; height:60px; border-radius:12px; background:linear-gradient(135deg,#fff,#e8e8e8); display:flex; align-items:center; justify-content:center; font-size:30px; font-weight:bold; color:#333; box-shadow:0 3px 10px rgba(0,0,0,0.2) }
+.dice-cube.rolling { animation:diceShake 0.8s ease-out }
+.dice-btns { display:flex; gap:6px }
+@keyframes diceShake {
+  0%{transform:translateY(-30px) rotate(0)}
+  25%{transform:translateY(0) rotate(180deg)}
+  50%{transform:translateY(-10px) rotate(360deg)}
+  100%{transform:translateY(0) rotate(720deg)}
+}
+
+/* Random */
+.input-row { display:flex; align-items:center; gap:10px }
+.input-num { width:100px; padding:8px; border:1px solid var(--border); border-radius:8px; background:var(--bg2); color:var(--text); text-align:center }
+.input { width:260px; padding:10px 14px; border:1px solid var(--border); border-radius:10px; background:var(--bg2); color:var(--text); font-size:15px }
+.random-big { font-size:64px; font-weight:bold; color:var(--accent); min-height:100px; line-height:100px }
+
+/* Footer */
+.footer-bar { position:fixed; bottom:0; left:0; right:0; display:flex; align-items:center; padding:8px 16px; background:var(--bg2); border-top:1px solid var(--border); gap:8px }
+.theme-dots { display:flex; gap:6px; flex:1 }
+.theme-dots .dot { width:18px; height:18px; border-radius:50%; border:2px solid transparent }
+.theme-dots .dot.active { border-color:var(--accent) }
+.dot.dark { background:#1a1a2e }
+.dot.light { background:#f5f5f5 }
+.dot.cyber { background:#0d0221; box-shadow:inset 0 0 6px #0ff }
+.dot.paper { background:#fdf6e3 }
+
+/* Modal */
+.modal { position:fixed; inset:0; background:rgba(0,0,0,0.6); display:flex; align-items:center; justify-content:center; z-index:100 }
+.modal-box { background:var(--bg2); border-radius:16px; padding:24px; width:280px; display:flex; flex-direction:column; align-items:center; gap:14px; box-shadow:0 8px 40px rgba(0,0,0,0.5) }
+.modal-title { font-size:32px }
+.modal-result { font-size:24px; font-weight:bold; color:var(--accent) }
+
+/* Timeline */
+.tl-entry { display:flex; gap:10px; padding:6px 0; border-bottom:1px solid var(--border); font-size:14px; width:100% }
+.tl-tool { color:var(--accent); font-weight:600 }
+.tl-result { flex:1 }
+
+/* Midnight */
+.midnight { --bg:oklch(0.08 0.02 330); --bg2:oklch(0.12 0.04 330); --text:oklch(0.75 0.15 330); --accent:oklch(0.6 0.25 330); --text2:oklch(0.4 0.08 330) }

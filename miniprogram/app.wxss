@@ -1,0 +1,1 @@
+page { --bg: #1a1a2e; --bg-card: #16213e; --text: #e0e0e0; --text-dim: #888; --accent: #e94560; --accent2: #0f3460; --border: rgba(255,255,255,0.1); background: var(--bg); color: var(--text); font-family: -apple-system, "Segoe UI", sans-serif; min-height: 100vh }
