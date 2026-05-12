@@ -34,7 +34,8 @@
       "Bash(python -m http.server 6666)",
       "Bash(python -m http.server 5555)",
       "Bash(python -m http.server 4444)",
-      "Bash(python -m http.server 3333)"
+      "Bash(python -m http.server 3333)",
+      "Bash(python -m http.server 2222)"
     ]
   }
 }

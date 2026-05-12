@@ -114,7 +114,7 @@ body {
 
 /* ========== 转盘 ========== */
 .wheel-container { position: relative; display: flex; justify-content: center; width: 350px; margin: 0 auto }
-#wheel-canvas { border-radius: 50%; box-shadow: var(--shadow) }
+#wheel-canvas { box-shadow: var(--shadow) }
 .option-list { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center }
 .option-chip {
   display: inline-flex; align-items: center; gap: 4px;
