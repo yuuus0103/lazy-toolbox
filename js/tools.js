@@ -312,11 +312,19 @@ window.Tools = (function () {
     stop() { this._animating = false }
   }
 
-  /* ========== 掷骰子 ========== */
+  /* ========== 掷骰子 — 3D立方体 ========== */
   const dice = {
     _animating: false,
     _count: 1,
-    _faces: ['⚀', '⚁', '⚂', '⚃', '⚄', '⚅'],
+    // 每个面的目标旋转值(让该面朝向观察者)
+    _rotations: {
+      1: 'rotateY(0deg)',
+      2: 'rotateY(180deg)',
+      3: 'rotateY(-90deg)',
+      4: 'rotateY(90deg)',
+      5: 'rotateX(-90deg)',
+      6: 'rotateX(90deg)'
+    },
 
     setCount(n) { this._count = n },
 
@@ -324,27 +332,45 @@ window.Tools = (function () {
       if (this._animating) return false
       this._animating = true
       $.sounds.play('dice')
-      const container = document.getElementById('dice-container')
-      const newDice = []
-      for (let i = 0; i < this._count; i++) {
-        const faceIdx = Math.floor(Math.random() * 6)
-        const die = document.createElement('div')
-        die.className = 'dice rolling'
-        die.style.animationDelay = (i * 0.12) + 's'
-        die.innerHTML = this._faces[faceIdx]
-        newDice.push({ el: die, face: faceIdx + 1 })
-      }
-      container.innerHTML = ''
-      newDice.forEach(d => container.appendChild(d.el))
-
       if (navigator.vibrate) navigator.vibrate([20, 30, 20])
-      setTimeout(() => {
-        newDice.forEach(d => d.el.classList.remove('rolling'))
-        this._animating = false
-        const results = newDice.map(d => d.face)
-        $.particles.emit(container, 20)
-        $.timeline.add('掷骰子', results.join(' + ') + ' = ' + results.reduce((a, b) => a + b, 0))
-      }, 600)
+
+      var container = document.getElementById('dice-container')
+      var results = []
+      var self = this
+
+      // 生成骰子结果
+      for (var i = 0; i < this._count; i++) {
+        var face = Math.floor(Math.random() * 6) + 1
+        results.push(face)
+      }
+
+      // 构建骰子HTML（多个骰子并排）
+      var html = '<div class="dice-row">'
+      for (var i = 0; i < this._count; i++) {
+        html += '<div class="dice-stage"><div class="dice-cube rolling" style="animation-delay:' + (i * 0.1) + 's" data-face="' + results[i] + '">' +
+          '<div class="dice-face dice-1">⚀</div>' +
+          '<div class="dice-face dice-2">⚁</div>' +
+          '<div class="dice-face dice-3">⚂</div>' +
+          '<div class="dice-face dice-4">⚃</div>' +
+          '<div class="dice-face dice-5">⚄</div>' +
+          '<div class="dice-face dice-6">⚅</div>' +
+        '</div></div>'
+      }
+      html += '</div>'
+      container.innerHTML = html
+
+      // 动画结束后固定到结果面
+      setTimeout(function () {
+        var cubes = container.querySelectorAll('.dice-cube')
+        cubes.forEach(function (cube) {
+          cube.classList.remove('rolling')
+          var face = parseInt(cube.dataset.face)
+          cube.style.transform = self._rotations[face]
+        })
+        self._animating = false
+        $.particles.emit(container, 15)
+        $.timeline.add('掷骰子', results.join(' + ') + ' = ' + results.reduce(function (a, b) { return a + b }, 0))
+      }, 850)
       return true
     },
 

@@ -194,23 +194,48 @@ body {
   100% { transform: translateY(0) rotateX(1440deg) rotateY(1440deg) }
 }
 
-/* ========== 掷骰子 ========== */
+/* ========== 掷骰子 — 3D立方体 ========== */
 .dice-count { display: flex; gap: 8px }
-.dice-container { display: flex; gap: 20px; justify-content: center; min-height: 120px; align-items: center }
-.dice {
-  width: 100px; height: 100px; border-radius: 16px;
-  background: #fff; color: #333; display: flex; align-items: center; justify-content: center;
-  font-size: 48px; box-shadow: 0 4px 16px rgba(0,0,0,0.2), inset 0 2px 4px rgba(255,255,255,0.5);
-  transition: transform 0.3s;
+.dice-stage { perspective: 600px; width: 120px; height: 120px }
+.dice-row { display: flex; gap: 16px; justify-content: center; margin: 20px auto }
+#dice-container { min-height: 160px; display: flex; align-items: center; justify-content: center }
+.dice-cube {
+  width: 100%; height: 100%; position: relative; transform-style: preserve-3d;
+  transition: transform 0.8s cubic-bezier(0.22, 0.61, 0.36, 1);
 }
-.dice.rolling { animation: diceRoll 0.6s ease-out }
+.dice-cube.rolling {
+  animation: diceShake 0.8s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.dice-face {
+  position: absolute; inset: 0; border-radius: 18px;
+  background: linear-gradient(135deg, #fff 0%, #f0f0f0 100%);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 56px; box-shadow: inset 0 0 0 2px rgba(0,0,0,0.08), 0 4px 20px rgba(0,0,0,0.2);
+  backface-visibility: hidden;
+}
+.dice-1 { transform: translateZ(60px) }
+.dice-2 { transform: rotateY(180deg) translateZ(60px) }
+.dice-3 { transform: rotateY(90deg) translateZ(60px) }
+.dice-4 { transform: rotateY(-90deg) translateZ(60px) }
+.dice-5 { transform: rotateX(90deg) translateZ(60px) }
+.dice-6 { transform: rotateX(-90deg) translateZ(60px) }
 
-@keyframes diceRoll {
-  0% { transform: translateY(-60px) rotateX(0) rotateY(0) rotateZ(0) }
-  25% { transform: translateY(0) rotateX(180deg) rotateY(90deg) rotateZ(45deg) }
-  50% { transform: translateY(-20px) rotateX(360deg) rotateY(180deg) rotateZ(90deg) }
-  75% { transform: translateY(0) rotateX(540deg) rotateY(270deg) rotateZ(135deg) }
-  100% { transform: translateY(0) rotateX(720deg) rotateY(360deg) rotateZ(0) }
+/* 各面配色 */
+.dice-1 { color: #e94560 }
+.dice-2 { color: #0f3460 }
+.dice-3 { color: #533483 }
+.dice-4 { color: #2d6a4f }
+.dice-5 { color: #d49b4b }
+.dice-6 { color: #c84b31 }
+
+@keyframes diceShake {
+  0%   { transform: translateY(-40px) rotateX(0deg) rotateY(0deg) rotateZ(0deg) }
+  15%  { transform: translateY(0) rotateX(270deg) rotateY(180deg) rotateZ(30deg) }
+  30%  { transform: translateY(-20px) rotateX(450deg) rotateY(360deg) rotateZ(-30deg) }
+  50%  { transform: translateY(0) rotateX(630deg) rotateY(540deg) rotateZ(45deg) }
+  70%  { transform: translateY(-10px) rotateX(810deg) rotateY(720deg) rotateZ(-15deg) }
+  85%  { transform: translateY(0) rotateX(900deg) rotateY(810deg) rotateZ(10deg) }
+  100% { transform: translateY(0) rotateX(990deg) rotateY(900deg) rotateZ(0deg) }
 }
 
 /* ========== 随机数 ========== */

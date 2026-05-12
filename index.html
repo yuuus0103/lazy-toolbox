@@ -105,8 +105,15 @@
       <button class="btn-sm dice-count-btn" data-count="2" onclick="window.Tools.dice.setCount(2);this.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('active'));this.classList.add('active')">2颗</button>
       <button class="btn-sm dice-count-btn" data-count="3" onclick="window.Tools.dice.setCount(3);this.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('active'));this.classList.add('active')">3颗</button>
     </div>
-    <div class="dice-container" id="dice-container">
-      <div class="dice">⚀</div>
+    <div class="dice-stage" id="dice-container">
+      <div class="dice-cube" id="dice-cube">
+        <div class="dice-face dice-1">⚀</div>
+        <div class="dice-face dice-2">⚁</div>
+        <div class="dice-face dice-3">⚂</div>
+        <div class="dice-face dice-4">⚃</div>
+        <div class="dice-face dice-5">⚄</div>
+        <div class="dice-face dice-6">⚅</div>
+      </div>
     </div>
     <button class="btn-primary" onclick="window.Tools.dice.roll()">🎲 掷骰子</button>
   </section>
