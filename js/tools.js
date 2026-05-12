@@ -101,9 +101,18 @@ window.Tools = (function () {
 
     _renderOptions() {
       const el = document.getElementById('wheel-options')
-      el.innerHTML = this.options.map((o, i) =>
-        `<span class="option-chip">${o}<button data-idx="${i}" class="option-del">×</button></span>`
-      ).join('') + '<button id="wheel-add-btn" class="btn-sm">+ 添加</button>'
+      el.innerHTML = this.options.map((o, i) => {
+        const span = document.createElement('span')
+        span.className = 'option-chip'
+        const txt = document.createTextNode(o)
+        const btn = document.createElement('button')
+        btn.dataset.idx = i
+        btn.className = 'option-del'
+        btn.textContent = '×'
+        span.appendChild(txt)
+        span.appendChild(btn)
+        return span.outerHTML
+      }).join('') + '<button id="wheel-add-btn" class="btn-sm">+ 添加</button>'
 
       el.querySelectorAll('.option-del').forEach(b => {
         b.onclick = () => { const o = this.options; o.splice(+b.dataset.idx, 1); this.options = o; this._draw(); this._renderOptions() }
@@ -366,7 +375,12 @@ window.Tools = (function () {
 
     _renderHistory() {
       const el = document.getElementById('random-history')
-      el.innerHTML = this._history.length ? '<h4>最近记录</h4>' + this._history.map(r => `<span class="option-chip">${r}</span>`).join('') : ''
+      el.innerHTML = this._history.length ? '<h4>最近记录</h4>' + this._history.map(r => {
+        const span = document.createElement('span')
+        span.className = 'option-chip'
+        span.textContent = r
+        return span.outerHTML
+      }).join('') : ''
     },
 
     stop() { this._animating = false }

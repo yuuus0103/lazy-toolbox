@@ -51,16 +51,11 @@ window.LazyTools = (function () {
       }
     },
     _lruEvict() {
-      // 删除最旧的 20% 时间线条目
-      const keys = []
-      for (let i = 0; i < localStorage.length; i++) {
-        const k = localStorage.key(i)
-        if (k && k.startsWith(STORAGE_PREFIX + 'timeline_')) keys.push(k)
-      }
-      keys.sort()
-      const toRemove = Math.ceil(keys.length * 0.2)
-      for (let i = 0; i < toRemove && i < keys.length; i++) {
-        localStorage.removeItem(keys[i])
+      // 缩减时间线到 50 条，释放空间
+      const list = this.get('timeline')
+      if (list && list.length > 50) {
+        list.length = 50
+        try { localStorage.setItem(STORAGE_PREFIX + 'timeline', JSON.stringify(list)) } catch {}
       }
     },
     setRaw(key, val) {
