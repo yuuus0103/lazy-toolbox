@@ -14,7 +14,7 @@ window.Tools = (function () {
     init() {
       this._canvas = document.getElementById('wheel-canvas')
       this._ctx = this._canvas.getContext('2d')
-      $.canvasUtil.dpiScale(this._canvas, this._ctx, 350, 390)
+      $.canvasUtil.dpiScale(this._canvas, this._ctx, 370, 370)
       this._draw()
       this._renderOptions()
     },
@@ -23,7 +23,7 @@ window.Tools = (function () {
       const ctx = this._ctx
       const opts = this.options
       const n = opts.length
-      const r = 150, cx = 175, cy = 195
+      const r = 160, cx = 185, cy = 188
       $.canvasUtil.clearRect(ctx, 0, 0, 500, 500)
       const colors = ['#e94560', '#0f3460', '#533483', '#16213e', '#1a1a2e', '#c84b31',
         '#2d4059', '#ea5455', '#decdc6', '#557571', '#d49b4b', '#662249']
