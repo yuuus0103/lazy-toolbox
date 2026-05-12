@@ -54,6 +54,10 @@ window.Tools = (function () {
       ctx.fillStyle = '#fff'; ctx.fill()
       ctx.fillStyle = '#1a1a2e'; ctx.font = 'bold 12px sans-serif'
       ctx.textAlign = 'center'; ctx.fillText('🎡', cx, cy + 5)
+      // 指针三角 — 画在轮盘正上方
+      ctx.fillStyle = '#e94560'
+      ctx.beginPath(); ctx.moveTo(cx, cy - r - 12); ctx.lineTo(cx - 10, cy - r + 4); ctx.lineTo(cx + 10, cy - r + 4); ctx.closePath(); ctx.fill()
+      ctx.strokeStyle = '#fff'; ctx.lineWidth = 1; ctx.stroke()
     },
 
     spin() {
@@ -241,7 +245,6 @@ window.Tools = (function () {
       if (navigator.vibrate) navigator.vibrate(15)
       $.timeline.add('答案之书', answer)
       setTimeout(() => { this._animating = false }, 1200)
-      // 震动反馈
       if (navigator.vibrate) navigator.vibrate(15)
       return true
     },

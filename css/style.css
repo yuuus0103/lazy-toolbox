@@ -159,18 +159,21 @@ body {
   background: var(--bg-card); color: var(--text); font-size: 15px; outline: none;
 }
 .answer-input-row input:focus { border-color: var(--accent) }
-.answer-book { width: 220px; height: 280px; perspective: 800px; margin: 0 auto }
-.answer-book-inner {
-  width: 100%; height: 100%; position: relative; transition: transform 1s; transform-style: preserve-3d;
+.answer-book-wrap { width: 280px; min-height: 160px; margin: 0 auto; position: relative }
+.answer-book-cover {
+  width: 100%; min-height: 140px; border-radius: 16px;
+  background: var(--accent); color: #fff; font-size: 48px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+  box-shadow: var(--shadow); cursor: default; transition: all 0.4s;
 }
-.answer-book.opened .answer-book-inner { transform: rotateY(-150deg) }
-.answer-book-cover, .answer-book-page {
-  position: absolute; inset: 0; border-radius: 10px;
+.answer-book-wrap.opened .answer-book-cover { opacity: 0; transform: scale(0.9); pointer-events: none }
+.answer-book-page {
+  position: absolute; inset: 0; border-radius: 16px;
+  background: var(--bg-card); font-size: 24px; font-weight: bold;
   display: flex; align-items: center; justify-content: center;
-  box-shadow: var(--shadow);
+  box-shadow: var(--shadow); opacity: 0; transform: scale(1.1); transition: all 0.4s;
 }
-.answer-book-cover { background: var(--accent); color: #fff; font-size: 48px; backface-visibility: hidden; transform-origin: left center }
-.answer-book-page { background: var(--bg-card); font-size: 22px; font-weight: bold; padding: 20px; text-align: center; backface-visibility: visible }
+.answer-book-wrap.opened .answer-book-page { opacity: 1; transform: scale(1) }
 
 /* ========== 抛硬币 ========== */
 .coin-container { display: flex; justify-content: center; padding: 40px 0 }

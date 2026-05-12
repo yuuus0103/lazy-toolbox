@@ -38,7 +38,6 @@
     <div class="tool-header"><h2>幸运转盘</h2></div>
     <div class="wheel-container">
       <canvas id="wheel-canvas" width="500" height="500"></canvas>
-      <div class="wheel-pointer">▼</div>
     </div>
     <button class="btn-primary" onclick="window.Tools.wheel.spin()">🎡 开始旋转</button>
     <button class="btn-sm" onclick="window.Tools.wheel._renderOptions()">✏️ 编辑选项</button>
@@ -78,11 +77,9 @@
       <input type="text" id="answer-question" placeholder="在心里默念一个问题……" maxlength="100" onkeydown="if(event.key==='Enter')window.Tools.answerBook.ask()">
       <button class="btn-primary" onclick="window.Tools.answerBook.ask()">📖 翻开答案</button>
     </div>
-    <div class="answer-book" id="answer-book">
-      <div class="answer-book-inner">
-        <div class="answer-book-cover">📖</div>
-        <div class="answer-book-page" id="answer-result"></div>
-      </div>
+    <div class="answer-book-wrap" id="answer-book">
+      <div class="answer-book-cover">📖<br><small>点击上方按钮</small></div>
+      <div class="answer-book-page" id="answer-result"></div>
     </div>
   </section>
 
