@@ -196,11 +196,11 @@ body {
 
 /* ========== 掷骰子 — 3D立方体 ========== */
 .dice-count { display: flex; gap: 8px }
-.dice-stage { perspective: 600px; width: 120px; height: 120px }
+.dice-stage { perspective: 800px; width: 140px; height: 140px; display: flex; align-items: center; justify-content: center }
 .dice-row { display: flex; gap: 16px; justify-content: center; margin: 20px auto }
 #dice-container { min-height: 160px; display: flex; align-items: center; justify-content: center }
 .dice-cube {
-  width: 100%; height: 100%; position: relative; transform-style: preserve-3d;
+  width: 100px; height: 100px; position: relative; transform-style: preserve-3d;
   transform: rotateX(-20deg) rotateY(25deg);
   transition: transform 0.8s cubic-bezier(0.22, 0.61, 0.36, 1);
 }
@@ -214,23 +214,23 @@ body {
   backface-visibility: hidden;
 }
 .dot {
-  position: absolute; width: 22px; height: 22px; border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #555, #222);
+  position: absolute; width: 18px; height: 18px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #555, #111);
   box-shadow: inset 0 2px 3px rgba(255,255,255,0.3), 0 1px 3px rgba(0,0,0,0.3);
 }
 .dot.c  { top: 50%; left: 50%; transform: translate(-50%, -50%) }
-.dot.tl { top: 16px; left: 16px }
-.dot.tr { top: 16px; right: 16px }
-.dot.bl { bottom: 16px; left: 16px }
-.dot.br { bottom: 16px; right: 16px }
-.dot.ml { top: 50%; left: 16px; transform: translateY(-50%) }
-.dot.mr { top: 50%; right: 16px; transform: translateY(-50%) }
-.dice-1 { transform: translateZ(60px) }
-.dice-2 { transform: rotateY(180deg) translateZ(60px) }
-.dice-3 { transform: rotateY(90deg) translateZ(60px) }
-.dice-4 { transform: rotateY(-90deg) translateZ(60px) }
-.dice-5 { transform: rotateX(90deg) translateZ(60px) }
-.dice-6 { transform: rotateX(-90deg) translateZ(60px) }
+.dot.tl { top: 14px; left: 14px }
+.dot.tr { top: 14px; right: 14px }
+.dot.bl { bottom: 14px; left: 14px }
+.dot.br { bottom: 14px; right: 14px }
+.dot.ml { top: 50%; left: 14px; transform: translateY(-50%) }
+.dot.mr { top: 50%; right: 14px; transform: translateY(-50%) }
+.dice-1 { transform: translateZ(50px) }
+.dice-2 { transform: rotateY(180deg) translateZ(50px) }
+.dice-3 { transform: rotateY(90deg) translateZ(50px) }
+.dice-4 { transform: rotateY(-90deg) translateZ(50px) }
+.dice-5 { transform: rotateX(90deg) translateZ(50px) }
+.dice-6 { transform: rotateX(-90deg) translateZ(50px) }
 
 @keyframes diceShake {
   0%   { transform: translateY(-40px) rotateX(0deg) rotateY(0deg) rotateZ(0deg) }
