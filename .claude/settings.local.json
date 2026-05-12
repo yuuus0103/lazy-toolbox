@@ -17,7 +17,12 @@
       "Bash(export PATH=\"$HOME/.bun/bin:$PATH\")",
       "Bash(./setup)",
       "Bash(./setup -q)",
-      "Bash(start \"\" \"F:/Cursor/program/01/index.html\")"
+      "Bash(start \"\" \"F:/Cursor/program/01/index.html\")",
+      "Bash(start index.html)",
+      "Bash(node -e \"require\\('./js/shared.js'\\)\")",
+      "Bash(echo \"EXIT: $?\")",
+      "Bash(node -e \"global.window={}; global.document={addEventListener:\\(\\)=>{},createElement:\\(\\)=>\\({style:{}}\\),body:{appendChild:\\(\\)=>{}},getElementById:\\(\\)=>null}; global.localStorage={getItem:\\(\\)=>null,setItem:\\(\\)=>{},removeItem:\\(\\)=>{},key:\\(\\)=>null,length:0}; try { eval\\(require\\('fs'\\).readFileSync\\('js/shared.js','utf8'\\)\\) } catch\\(e\\) { console.log\\('shared.js ERROR:', e.message\\) }\")",
+      "Bash(node -e ' *)"
     ]
   }
 }

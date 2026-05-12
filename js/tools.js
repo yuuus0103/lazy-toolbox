@@ -101,27 +101,39 @@ window.Tools = (function () {
 
     _renderOptions() {
       const el = document.getElementById('wheel-options')
-      el.innerHTML = this.options.map((o, i) => {
-        const span = document.createElement('span')
-        span.className = 'option-chip'
-        const txt = document.createTextNode(o)
-        const btn = document.createElement('button')
-        btn.dataset.idx = i
-        btn.className = 'option-del'
-        btn.textContent = '×'
-        span.appendChild(txt)
-        span.appendChild(btn)
-        return span.outerHTML
-      }).join('') + '<button id="wheel-add-btn" class="btn-sm">+ 添加</button>'
-
-      el.querySelectorAll('.option-del').forEach(b => {
-        b.onclick = () => { const o = this.options; o.splice(+b.dataset.idx, 1); this.options = o; this._draw(); this._renderOptions() }
+      el.innerHTML = ''
+      this.options.forEach(function (o, i) {
+        var chip = document.createElement('span')
+        chip.className = 'option-chip'
+        chip.appendChild(document.createTextNode(o))
+        var del = document.createElement('button')
+        del.className = 'option-del'
+        del.textContent = '×'
+        del.onclick = function () {
+          var opts = window.Tools.wheel.options
+          opts.splice(i, 1)
+          window.Tools.wheel.options = opts
+          window.Tools.wheel._draw()
+          window.Tools.wheel._renderOptions()
+        }
+        chip.appendChild(del)
+        el.appendChild(chip)
       })
-      const addBtn = document.getElementById('wheel-add-btn')
-      if (addBtn) addBtn.onclick = () => {
-        const v = prompt('添加选项：')
-        if (v && v.trim()) { const o = this.options; o.push(v.trim()); this.options = o; this._draw(); this._renderOptions() }
+      var addBtn = document.createElement('button')
+      addBtn.id = 'wheel-add-btn'
+      addBtn.className = 'btn-sm'
+      addBtn.textContent = '+ 添加'
+      addBtn.onclick = function () {
+        var v = prompt('添加选项：')
+        if (v && v.trim()) {
+          var opts = window.Tools.wheel.options
+          opts.push(v.trim())
+          window.Tools.wheel.options = opts
+          window.Tools.wheel._draw()
+          window.Tools.wheel._renderOptions()
+        }
       }
+      el.appendChild(addBtn)
     }
   }
 
