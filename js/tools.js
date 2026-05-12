@@ -344,17 +344,23 @@ window.Tools = (function () {
         results.push(face)
       }
 
-      // 构建骰子HTML（多个骰子并排）
+      // 构建骰子HTML（点阵图案 + 3D立方体）
+      var dotHTML = [
+        '',  // 占位,索引从1开始
+        '<span class="dot c"></span>',
+        '<span class="dot tl"></span><span class="dot br"></span>',
+        '<span class="dot tl"></span><span class="dot c"></span><span class="dot br"></span>',
+        '<span class="dot tl"></span><span class="dot tr"></span><span class="dot bl"></span><span class="dot br"></span>',
+        '<span class="dot tl"></span><span class="dot tr"></span><span class="dot c"></span><span class="dot bl"></span><span class="dot br"></span>',
+        '<span class="dot tl"></span><span class="dot ml"></span><span class="dot bl"></span><span class="dot tr"></span><span class="dot mr"></span><span class="dot br"></span>'
+      ]
       var html = '<div class="dice-row">'
       for (var i = 0; i < this._count; i++) {
-        html += '<div class="dice-stage"><div class="dice-cube rolling" style="animation-delay:' + (i * 0.1) + 's" data-face="' + results[i] + '">' +
-          '<div class="dice-face dice-1">⚀</div>' +
-          '<div class="dice-face dice-2">⚁</div>' +
-          '<div class="dice-face dice-3">⚂</div>' +
-          '<div class="dice-face dice-4">⚃</div>' +
-          '<div class="dice-face dice-5">⚄</div>' +
-          '<div class="dice-face dice-6">⚅</div>' +
-        '</div></div>'
+        html += '<div class="dice-stage"><div class="dice-cube rolling" style="animation-delay:' + (i * 0.1) + 's" data-face="' + results[i] + '">'
+        for (var f = 1; f <= 6; f++) {
+          html += '<div class="dice-face dice-' + f + '">' + dotHTML[f] + '</div>'
+        }
+        html += '</div></div>'
       }
       html += '</div>'
       container.innerHTML = html
