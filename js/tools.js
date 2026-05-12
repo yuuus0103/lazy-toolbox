@@ -58,10 +58,10 @@ window.Tools = (function () {
       var px = cx, py = cy - r - 4
       ctx.save()
       ctx.shadowColor = 'rgba(0,0,0,0.4)'; ctx.shadowBlur = 6
-      var grad = ctx.createLinearGradient(px, py - 16, px, py)
+      var grad = ctx.createLinearGradient(px, py - 20, px, py)
       grad.addColorStop(0, '#ff6b81'); grad.addColorStop(1, '#e94560')
       ctx.fillStyle = grad
-      ctx.beginPath(); ctx.moveTo(px, py + 6); ctx.lineTo(px - 12, py - 10); ctx.lineTo(px + 12, py - 10); ctx.closePath(); ctx.fill()
+      ctx.beginPath(); ctx.moveTo(px, py + 10); ctx.lineTo(px - 10, py - 16); ctx.lineTo(px + 10, py - 16); ctx.closePath(); ctx.fill()
       ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0
       ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; ctx.stroke()
       ctx.restore()
