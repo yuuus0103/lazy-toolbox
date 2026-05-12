@@ -69,64 +69,55 @@ window.LazyTools = (function () {
   }
 
   /* ========== sounds — 音效管理 ========== */
-  const sounds = {
-    _ctx: null,
-    _unlocked: false,
-    _pending: [],
-    // 合成音效，无需外部音频文件
-    _synth: {
-      coin() {
-        const ctx = this._getCtx()
-        if (!ctx) return
-        const osc = ctx.createOscillator()
-        const gain = ctx.createGain()
-        osc.connect(gain)
-        gain.connect(ctx.destination)
+  function _audioCtx() {
+    if (_audioCtx._ctx && _audioCtx._ctx.state !== 'closed') return _audioCtx._ctx
+    try { _audioCtx._ctx = new (window.AudioContext || window.webkitAudioContext)() } catch { return null }
+    return _audioCtx._ctx
+  }
+  _audioCtx._ctx = null
+
+  var _soundPending = []
+  var _soundUnlocked = false
+
+  function _makeSynth(name) {
+    switch (name) {
+      case 'coin': return function () {
+        var ctx = _audioCtx(); if (!ctx) return
+        var osc = ctx.createOscillator(); var gain = ctx.createGain()
+        osc.connect(gain); gain.connect(ctx.destination)
         osc.frequency.setValueAtTime(800, ctx.currentTime)
         osc.frequency.exponentialRampToValueAtTime(200, ctx.currentTime + 0.3)
         gain.gain.setValueAtTime(0.3, ctx.currentTime)
         gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.3)
         osc.start(); osc.stop(ctx.currentTime + 0.3)
-      },
-      dice() {
-        const ctx = this._getCtx()
-        if (!ctx) return
-        for (let i = 0; i < 4; i++) {
-          const osc = ctx.createOscillator()
-          const gain = ctx.createGain()
-          osc.connect(gain)
-          gain.connect(ctx.destination)
+      }
+      case 'dice': return function () {
+        var ctx = _audioCtx(); if (!ctx) return
+        for (var i = 0; i < 4; i++) {
+          var osc = ctx.createOscillator(); var gain = ctx.createGain()
+          osc.connect(gain); gain.connect(ctx.destination)
           osc.type = 'triangle'
           osc.frequency.setValueAtTime(300 + Math.random() * 600, ctx.currentTime + i * 0.06)
           gain.gain.setValueAtTime(0.15, ctx.currentTime + i * 0.06)
           gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + i * 0.06 + 0.1)
-          osc.start(ctx.currentTime + i * 0.06)
-          osc.stop(ctx.currentTime + i * 0.06 + 0.1)
+          osc.start(ctx.currentTime + i * 0.06); osc.stop(ctx.currentTime + i * 0.06 + 0.1)
         }
-      },
-      wheel() {
-        const ctx = this._getCtx()
-        if (!ctx) return
-        // 短促哒哒声模拟指针
-        for (let i = 0; i < 8; i++) {
-          const osc = ctx.createOscillator()
-          const gain = ctx.createGain()
-          osc.connect(gain)
-          gain.connect(ctx.destination)
+      }
+      case 'wheel': return function () {
+        var ctx = _audioCtx(); if (!ctx) return
+        for (var i = 0; i < 8; i++) {
+          var osc = ctx.createOscillator(); var gain = ctx.createGain()
+          osc.connect(gain); gain.connect(ctx.destination)
           osc.frequency.setValueAtTime(200 + i * 50, ctx.currentTime + i * 0.15)
           gain.gain.setValueAtTime(0.1, ctx.currentTime + i * 0.15)
           gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + i * 0.15 + 0.1)
-          osc.start(ctx.currentTime + i * 0.15)
-          osc.stop(ctx.currentTime + i * 0.15 + 0.1)
+          osc.start(ctx.currentTime + i * 0.15); osc.stop(ctx.currentTime + i * 0.15 + 0.1)
         }
-      },
-      page() {
-        const ctx = this._getCtx()
-        if (!ctx) return
-        const osc = ctx.createOscillator()
-        const gain = ctx.createGain()
-        osc.connect(gain)
-        gain.connect(ctx.destination)
+      }
+      case 'page': return function () {
+        var ctx = _audioCtx(); if (!ctx) return
+        var osc = ctx.createOscillator(); var gain = ctx.createGain()
+        osc.connect(gain); gain.connect(ctx.destination)
         osc.type = 'sine'
         osc.frequency.setValueAtTime(400, ctx.currentTime)
         osc.frequency.linearRampToValueAtTime(600, ctx.currentTime + 0.15)
@@ -134,41 +125,38 @@ window.LazyTools = (function () {
         gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.2)
         osc.start(); osc.stop(ctx.currentTime + 0.2)
       }
-    },
-    _getCtx() {
-      if (this._ctx && this._ctx.state !== 'closed') return this._ctx
-      try { this._ctx = new (window.AudioContext || window.webkitAudioContext)() } catch { return null }
-      return this._ctx
-    },
-    _unlock() {
-      if (this._unlocked) return
-      const ctx = this._getCtx()
-      if (ctx && ctx.state === 'suspended') {
-        ctx.resume().then(() => {
-          this._unlocked = true
-          this._pending.forEach(s => s())
-          this._pending = []
-        })
-      } else {
-        this._unlocked = true
-        this._pending.forEach(s => s())
-        this._pending = []
-      }
-    },
-    play(name) {
-      if (!this._unlocked) {
-        this._pending.push(() => this._synth[name] && this._synth[name]())
-        this._unlock()
+    }
+  }
+
+  function _unlockAudio() {
+    if (_soundUnlocked) return
+    var ctx = _audioCtx()
+    if (ctx && ctx.state === 'suspended') {
+      ctx.resume().then(function () {
+        _soundUnlocked = true
+        _soundPending.forEach(function (s) { s() })
+        _soundPending = []
+      })
+    } else {
+      _soundUnlocked = true
+      _soundPending.forEach(function (s) { s() })
+      _soundPending = []
+    }
+  }
+
+  const sounds = {
+    play: function (name) {
+      if (!_soundUnlocked) {
+        _soundPending.push(_makeSynth(name))
+        _unlockAudio()
         return
       }
-      if (this._synth[name]) this._synth[name]()
+      var fn = _makeSynth(name)
+      if (fn) fn()
     },
-    get enabled() {
-      return storage.get('sound_enabled')
-    },
-    set enabled(v) {
-      storage.set('sound_enabled', v)
-    }
+    get enabled() { return storage.get('sound_enabled') },
+    set enabled(v) { storage.set('sound_enabled', v) },
+    _unlock: _unlockAudio
   }
 
   /* ========== theme — 皮肤管理 ========== */

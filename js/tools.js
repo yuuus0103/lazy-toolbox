@@ -57,40 +57,41 @@ window.Tools = (function () {
     },
 
     spin() {
-      if (this._spinning || this.options.length === 0) {
-        if (this.options.length === 0) alert('请先添加选项！')
-        return false
-      }
+      if (this._spinning) { this._spinning = false; if (this._raf) { cancelAnimationFrame(this._raf); this._raf = null } }
+      if (this.options.length === 0) { alert('请先添加选项！'); return false }
       this._spinning = true
       $.sounds.play('wheel')
-      // 随机总旋转角度：5-8 圈 + 随机偏移
-      const totalSpin = (5 + Math.random() * 3) * Math.PI * 2 + Math.random() * Math.PI * 2
-      const startAngle = this._angle
-      const targetAngle = startAngle + totalSpin
-      const duration = 3000
-      const startTime = performance.now()
+      var self = this
+      var totalSpin = (5 + Math.random() * 3) * Math.PI * 2 + Math.random() * Math.PI * 2
+      var startAngle = this._angle
+      var duration = 3000
+      var startTime = performance.now()
 
-      const animate = (now) => {
-        const elapsed = now - startTime
-        const t = Math.min(elapsed / duration, 1)
-        // easeOutCubic
-        const ease = 1 - Math.pow(1 - t, 3)
-        this._angle = startAngle + totalSpin * ease
-        this._draw()
-        if (t < 1) {
-          this._raf = requestAnimationFrame(animate)
-        } else {
-          this._spinning = false
-          this._raf = null
-          const opts = this.options
-          const sliceAngle = (Math.PI * 2) / opts.length
-          const normalized = ((this._angle % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2)
-          const idx = Math.floor((Math.PI * 2 - normalized + sliceAngle / 2) / sliceAngle) % opts.length
-          const result = opts[idx]
-          $.particles.emit(this._canvas, 30)
-          if (navigator.vibrate) navigator.vibrate([30, 50, 30])
-          $.timeline.add('幸运转盘', result)
-          window.App.showModal('🎡 幸运转盘', result)
+      function animate(now) {
+        try {
+          var elapsed = now - startTime
+          var t = Math.min(elapsed / duration, 1)
+          var ease = 1 - Math.pow(1 - t, 3)
+          self._angle = startAngle + totalSpin * ease
+          self._draw()
+          if (t < 1) {
+            self._raf = requestAnimationFrame(animate)
+          } else {
+            self._spinning = false
+            self._raf = null
+            var opts = self.options
+            var sliceAngle = (Math.PI * 2) / opts.length
+            var normalized = ((self._angle % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2)
+            var idx = Math.floor((Math.PI * 2 - normalized + sliceAngle / 2) / sliceAngle) % opts.length
+            var result = opts[idx]
+            $.particles.emit(self._canvas, 30)
+            if (navigator.vibrate) navigator.vibrate([30, 50, 30])
+            $.timeline.add('幸运转盘', result)
+            window.App.showModal('🎡 幸运转盘', result)
+          }
+        } catch (e) {
+          self._spinning = false
+          if (self._raf) { cancelAnimationFrame(self._raf); self._raf = null }
         }
       }
       this._raf = requestAnimationFrame(animate)

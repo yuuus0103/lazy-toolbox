@@ -22,7 +22,12 @@
       "Bash(node -e \"require\\('./js/shared.js'\\)\")",
       "Bash(echo \"EXIT: $?\")",
       "Bash(node -e \"global.window={}; global.document={addEventListener:\\(\\)=>{},createElement:\\(\\)=>\\({style:{}}\\),body:{appendChild:\\(\\)=>{}},getElementById:\\(\\)=>null}; global.localStorage={getItem:\\(\\)=>null,setItem:\\(\\)=>{},removeItem:\\(\\)=>{},key:\\(\\)=>null,length:0}; try { eval\\(require\\('fs'\\).readFileSync\\('js/shared.js','utf8'\\)\\) } catch\\(e\\) { console.log\\('shared.js ERROR:', e.message\\) }\")",
-      "Bash(node -e ' *)"
+      "Bash(node -e ' *)",
+      "Bash(python -m http.server 8080)",
+      "Bash(start *)",
+      "Bash(curl -s http://localhost:8080/js/shared.js?v=2)",
+      "Bash(taskkill //F //IM \"python.exe\")",
+      "Bash(python -m http.server 9090)"
     ]
   }
 }
