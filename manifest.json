@@ -1,0 +1,16 @@
+{
+  "name": "懒人娱乐工具箱",
+  "short_name": "娱乐工具箱",
+  "description": "转盘、运势、答案书、硬币、骰子、随机数 — 懒人专属小工具集合",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#1a1a2e",
+  "theme_color": "#e94560",
+  "orientation": "any",
+  "icons": [{
+    "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231a1a2e'/><text y='.75em' font-size='70' text-anchor='middle' x='50'>🎲</text></svg>",
+    "sizes": "any",
+    "type": "image/svg+xml",
+    "purpose": "any maskable"
+  }]
+}

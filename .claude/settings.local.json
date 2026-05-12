@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx skills *)",
+      "Bash(rm -rf \"F:/Cursor/program/01/.agents/skills/image-generation\")",
+      "Bash(rm -rf \"F:/Cursor/program/01/.claude/skills/image-generation\")",
+      "Bash(git *)",
+      "Bash(winget *)",
+      "Bash(gh *)",
+      "Bash(mkdir -p ~/.ssh)",
+      "Bash(ssh-keygen -t ed25519 -C \"210578437@qq.com\" -f ~/.ssh/id_ed25519 -N \"\")",
+      "Read(//c/Program Files/GitHub CLI/**)",
+      "Bash(export PATH=\"$PATH:/c/Program Files/GitHub CLI\")",
+      "WebSearch",
+      "Bash(claude plugin *)",
+      "Bash(powershell *)",
+      "Bash(export PATH=\"$HOME/.bun/bin:$PATH\")",
+      "Bash(./setup)",
+      "Bash(./setup -q)",
+      "Bash(start \"\" \"F:/Cursor/program/01/index.html\")"
+    ]
+  }
+}

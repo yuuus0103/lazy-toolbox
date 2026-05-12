@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "skills": {
+    "image-generation": {
+      "source": "claude-office-skills/skills",
+      "sourceType": "github",
+      "skillPath": "image-generation/SKILL.md",
+      "computedHash": "7ce27fdef5104104da68395a222a2237062095288c21cfea26245706e1c8e906"
+    }
+  }
+}

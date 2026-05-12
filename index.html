@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#1a1a2e">
+<meta name="description" content="懒人娱乐工具箱 - 转盘、运势、答案书、硬币、骰子、随机数">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎲</text></svg>">
+<title>懒人娱乐工具箱</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header id="tab-bar">
+  <button class="tab active" data-tool="wheel">
+    <span class="tab-icon">🎡</span>
+    <span class="tab-label">幸运转盘</span>
+  </button>
+  <button class="tab" data-tool="fortune">
+    <span class="tab-icon">🎴</span>
+    <span class="tab-label">今日运势</span>
+  </button>
+  <button class="tab" data-tool="answer">
+    <span class="tab-icon">📖</span>
+    <span class="tab-label">答案之书</span>
+  </button>
+  <button class="tab" data-tool="coin">
+    <span class="tab-icon">🪙</span>
+    <span class="tab-label">抛硬币</span>
+  </button>
+  <button class="tab" data-tool="dice">
+    <span class="tab-icon">🎲</span>
+    <span class="tab-label">掷骰子</span>
+  </button>
+  <button class="tab" data-tool="random">
+    <span class="tab-icon">🔢</span>
+    <span class="tab-label">随机数</span>
+  </button>
+</header>
+
+<main id="tool-area">
+  <!-- 幸运转盘 -->
+  <section id="tool-wheel" class="tool-panel active">
+    <div class="tool-header">
+      <h2>幸运转盘</h2>
+      <button class="btn-sm" id="wheel-edit-btn">✏️ 编辑选项</button>
+    </div>
+    <div class="wheel-container">
+      <canvas id="wheel-canvas" width="500" height="500"></canvas>
+      <div class="wheel-pointer">▼</div>
+    </div>
+    <button class="btn-primary" id="wheel-spin-btn">🎡 开始旋转</button>
+    <div class="option-list" id="wheel-options"></div>
+  </section>
+
+  <!-- 今日运势 -->
+  <section id="tool-fortune" class="tool-panel">
+    <div class="tool-header"><h2>今日运势</h2></div>
+    <div class="fortune-setup">
+      <select id="fortune-zodiac">
+        <option value="">选择星座</option>
+        <option>♈ 白羊座</option><option>♉ 金牛座</option><option>♊ 双子座</option>
+        <option>♋ 巨蟹座</option><option>♌ 狮子座</option><option>♍ 处女座</option>
+        <option>♎ 天秤座</option><option>♏ 天蝎座</option><option>♐ 射手座</option>
+        <option>♑ 摩羯座</option><option>♒ 水瓶座</option><option>♓ 双鱼座</option>
+      </select>
+      <select id="fortune-mbti">
+        <option value="">选择MBTI</option>
+        <option>INTJ</option><option>INTP</option><option>ENTJ</option><option>ENTP</option>
+        <option>INFJ</option><option>INFP</option><option>ENFJ</option><option>ENFP</option>
+        <option>ISTJ</option><option>ISFJ</option><option>ESTJ</option><option>ESFJ</option>
+        <option>ISTP</option><option>ISFP</option><option>ESTP</option><option>ESFP</option>
+      </select>
+    </div>
+    <div class="fortune-card" id="fortune-card">
+      <div class="fortune-card-inner">
+        <div class="fortune-card-front">🎴<br>点击抽签</div>
+        <div class="fortune-card-back" id="fortune-result"></div>
+      </div>
+    </div>
+    <p class="fortune-hint">每日首次抽签结果当天固定</p>
+  </section>
+
+  <!-- 答案之书 -->
+  <section id="tool-answer" class="tool-panel">
+    <div class="tool-header"><h2>答案之书</h2></div>
+    <div class="answer-input-row">
+      <input type="text" id="answer-question" placeholder="在心里默念一个问题……" maxlength="100">
+      <button class="btn-primary" id="answer-ask-btn">📖 翻开答案</button>
+    </div>
+    <div class="answer-book" id="answer-book">
+      <div class="answer-book-inner">
+        <div class="answer-book-cover">📖</div>
+        <div class="answer-book-page" id="answer-result"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 抛硬币 -->
+  <section id="tool-coin" class="tool-panel">
+    <div class="tool-header"><h2>抛硬币</h2></div>
+    <div class="coin-container">
+      <div class="coin" id="coin-el">
+        <div class="coin-face front">🪙</div>
+        <div class="coin-face back">💿</div>
+      </div>
+    </div>
+    <button class="btn-primary" id="coin-flip-btn">🪙 抛硬币</button>
+    <div class="coin-stats">
+      <span>正面: <strong id="coin-heads">0</strong></span>
+      <span>反面: <strong id="coin-tails">0</strong></span>
+    </div>
+  </section>
+
+  <!-- 掷骰子 -->
+  <section id="tool-dice" class="tool-panel">
+    <div class="tool-header"><h2>掷骰子</h2></div>
+    <div class="dice-count">
+      <button class="btn-sm dice-count-btn active" data-count="1">1颗</button>
+      <button class="btn-sm dice-count-btn" data-count="2">2颗</button>
+      <button class="btn-sm dice-count-btn" data-count="3">3颗</button>
+    </div>
+    <div class="dice-container" id="dice-container">
+      <div class="dice" id="dice-1">
+        <div class="dice-face f1">⚀</div><div class="dice-face f2">⚁</div>
+        <div class="dice-face f3">⚂</div><div class="dice-face f4">⚃</div>
+        <div class="dice-face f5">⚄</div><div class="dice-face f6">⚅</div>
+      </div>
+    </div>
+    <button class="btn-primary" id="dice-roll-btn">🎲 掷骰子</button>
+  </section>
+
+  <!-- 随机数 -->
+  <section id="tool-random" class="tool-panel">
+    <div class="tool-header"><h2>随机数生成器</h2></div>
+    <div class="random-inputs">
+      <input type="number" id="random-min" placeholder="最小值" value="1">
+      <span>~</span>
+      <input type="number" id="random-max" placeholder="最大值" value="100">
+    </div>
+    <button class="btn-primary" id="random-gen-btn">🔢 生成</button>
+    <div class="random-result" id="random-result"></div>
+    <div class="random-history" id="random-history"></div>
+  </section>
+</main>
+
+<footer id="bottom-bar">
+  <div class="theme-switcher">
+    <button class="theme-dot active" data-theme="dark" title="暗色"></button>
+    <button class="theme-dot" data-theme="light" title="亮色"></button>
+    <button class="theme-dot" data-theme="cyber" title="赛博朋克"></button>
+    <button class="theme-dot" data-theme="paper" title="纸质感"></button>
+  </div>
+  <button class="btn-sm" id="sound-toggle">🔊</button>
+  <button class="btn-sm" id="timeline-btn">📋 时间线</button>
+</footer>
+
+<div id="result-modal" class="modal hidden">
+  <div class="modal-content">
+    <div class="modal-body" id="modal-body"></div>
+    <div class="modal-actions">
+      <button class="btn-primary" id="modal-share">📤 生成分享卡</button>
+      <button class="btn-sm" id="modal-close">关闭</button>
+    </div>
+  </div>
+</div>
+
+<div id="timeline-modal" class="modal hidden">
+  <div class="modal-content">
+    <div class="modal-header"><h3>📋 结果时间线</h3><button class="btn-sm" id="timeline-close">✕</button></div>
+    <div class="modal-body" id="timeline-body"></div>
+  </div>
+</div>
+
+<div id="share-preview" class="modal hidden">
+  <div class="modal-content">
+    <div class="modal-header"><h3>📤 分享卡片</h3><button class="btn-sm" id="share-close">✕</button></div>
+    <div class="modal-body">
+      <canvas id="share-canvas" width="600" height="400"></canvas>
+      <button class="btn-primary" id="share-download">💾 保存图片</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/shared.js"></script>
+<script src="js/tools.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
