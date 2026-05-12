@@ -14,7 +14,7 @@ window.Tools = (function () {
     init() {
       this._canvas = document.getElementById('wheel-canvas')
       this._ctx = this._canvas.getContext('2d')
-      $.canvasUtil.dpiScale(this._canvas, this._ctx, 350, 350)
+      $.canvasUtil.dpiScale(this._canvas, this._ctx, 350, 390)
       this._draw()
       this._renderOptions()
     },
@@ -23,7 +23,7 @@ window.Tools = (function () {
       const ctx = this._ctx
       const opts = this.options
       const n = opts.length
-      const r = 160, cx = 175, cy = 175
+      const r = 150, cx = 175, cy = 195
       $.canvasUtil.clearRect(ctx, 0, 0, 500, 500)
       const colors = ['#e94560', '#0f3460', '#533483', '#16213e', '#1a1a2e', '#c84b31',
         '#2d4059', '#ea5455', '#decdc6', '#557571', '#d49b4b', '#662249']
@@ -54,16 +54,16 @@ window.Tools = (function () {
       ctx.fillStyle = '#fff'; ctx.fill()
       ctx.fillStyle = '#1a1a2e'; ctx.font = 'bold 12px sans-serif'
       ctx.textAlign = 'center'; ctx.fillText('🎡', cx, cy + 5)
-      // 指针 — 倒三角，轮盘正上方
-      var px = cx, py = cy - r - 4
+      // 指针 — 大号倒三角，轮盘正上方
+      var px = cx, py = cy - r - 2
       ctx.save()
-      ctx.shadowColor = 'rgba(0,0,0,0.4)'; ctx.shadowBlur = 6
-      var grad = ctx.createLinearGradient(px, py - 20, px, py)
+      ctx.shadowColor = 'rgba(0,0,0,0.5)'; ctx.shadowBlur = 8
+      var grad = ctx.createLinearGradient(px, py - 26, px, py + 12)
       grad.addColorStop(0, '#ff6b81'); grad.addColorStop(1, '#e94560')
       ctx.fillStyle = grad
-      ctx.beginPath(); ctx.moveTo(px, py + 10); ctx.lineTo(px - 10, py - 16); ctx.lineTo(px + 10, py - 16); ctx.closePath(); ctx.fill()
+      ctx.beginPath(); ctx.moveTo(px, py + 12); ctx.lineTo(px - 14, py - 22); ctx.lineTo(px + 14, py - 22); ctx.closePath(); ctx.fill()
       ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0
-      ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; ctx.stroke()
+      ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke()
       ctx.restore()
     },
 
