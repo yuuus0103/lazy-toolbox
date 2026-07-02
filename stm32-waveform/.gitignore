@@ -1,0 +1,10 @@
+# STM32 波形发生器 — 构建产物
+OBJ/
+*.hex
+*.build_log.htm
+*.dep
+*.uvgui.*
+*.uvopt*
+*.uvproj.saved_uv4
+DebugConfig/
+RTE/
