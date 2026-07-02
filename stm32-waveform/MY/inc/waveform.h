@@ -66,6 +66,12 @@ void  Waveform_DrawStatus(u16 x, u16 y);
 void  Waveform_ScrollLogo(void);
 void  Waveform_ExportCSV(void);
 
+/* 参数编辑模式 */
+extern u8 g_edit_mode;   /* 0=正常模式, 1=参数编辑模式 */
+extern u8 g_edit_param;  /* 0=T1, 1=T2, 2=Ux */
+void  Waveform_AdjustParam(float delta);
+void  Waveform_CycleEditParam(void);
+
 /* 供中断服务使用的定时更新函数 */
 void Waveform_TimerTick(void);
 

@@ -27,37 +27,66 @@ static u8  g_last_state     = 0xFF;
 /*-------------------------------------------------------------------------------
 函数名称：Key_ScanAndProcess
 函数功能：按键扫描 + 消抖 + 状态机分发
+  编辑模式（长按S2进入）：S1切换参数, S3减少, S4增加, S2退出
+  正常模式：S1切换波形, S2切换周期数, S3暂停/继续, S4启动/停止
 -------------------------------------------------------------------------------*/
 static void Key_ScanAndProcess(void)
 {
-    static u8 s1_last = 1, s2_last = 1, s3_last = 1, s4_last = 1;
+    static u8  s1_last = 1, s2_last = 1, s3_last = 1, s4_last = 1;
+    static u32 s2_press_ms = 0;
     u8 s1 = S1, s2 = S2, s3 = S3, s4 = S4;
 
-    /* --- S4: 从IDLE启动 / 从任意活动状态停止 --- */
+    /* ===== 编辑模式按键处理 ===== */
+    if (g_edit_mode) {
+        if (s1_last && !s1) {
+            Delay_ms(20); if (S1) { s1_last = 1; return; }
+            BEEP_ON; Delay_ms(30); BEEP_OFF;
+            Waveform_CycleEditParam();
+        }
+        s1_last = s1;
+        if (s3_last && !s3) {
+            Delay_ms(20); if (S3) { s3_last = 1; return; }
+            BEEP_ON; Delay_ms(30); BEEP_OFF;
+            Waveform_AdjustParam(-0.1f);
+            g_last_buf_count = 0;
+        }
+        s3_last = s3;
+        if (s4_last && !s4) {
+            Delay_ms(20); if (S4) { s4_last = 1; return; }
+            BEEP_ON; Delay_ms(30); BEEP_OFF;
+            Waveform_AdjustParam(+0.1f);
+            g_last_buf_count = 0;
+        }
+        s4_last = s4;
+        if (s2_last && !s2) {
+            Delay_ms(20); if (S2) { s2_last = 1; return; }
+            BEEP_ON; Delay_ms(80); BEEP_OFF;
+            g_edit_mode = 0;
+            printf("退出编辑模式\r\n");
+        }
+        s2_last = s2;
+        return;
+    }
+
+    /* ===== 正常模式按键处理 ===== */
+
     if (s4_last && !s4) {
         Delay_ms(20); if (S4) { s4_last = 1; return; }
         BEEP_ON; Delay_ms(50); BEEP_OFF;
-        if (wave_cfg.state == STATE_IDLE) {
-            Waveform_Start();
-        } else {
-            Waveform_Stop();
-        }
+        if (wave_cfg.state == STATE_IDLE) Waveform_Start();
+        else Waveform_Stop();
         g_last_buf_count = 0;
     }
     s4_last = s4;
 
-    /* --- S3: 暂停 / 继续 --- */
     if (s3_last && !s3) {
         Delay_ms(20); if (S3) { s3_last = 1; return; }
         BEEP_ON; Delay_ms(30); BEEP_OFF;
-        if (wave_cfg.state == STATE_RUNNING)
-            Waveform_Pause();
-        else if (wave_cfg.state == STATE_PAUSED)
-            Waveform_Resume();
+        if (wave_cfg.state == STATE_RUNNING) Waveform_Pause();
+        else if (wave_cfg.state == STATE_PAUSED) Waveform_Resume();
     }
     s3_last = s3;
 
-    /* --- S1: 切换波形类型 u1/u2（仅IDLE状态） --- */
     if (s1_last && !s1) {
         Delay_ms(20); if (S1) { s1_last = 1; return; }
         if (wave_cfg.state == STATE_IDLE) {
@@ -67,12 +96,25 @@ static void Key_ScanAndProcess(void)
     }
     s1_last = s1;
 
-    /* --- S2: 循环切换周期数 1→2→3→4→1（仅IDLE状态） --- */
-    if (s2_last && !s2) {
-        Delay_ms(20); if (S2) { s2_last = 1; return; }
-        if (wave_cfg.state == STATE_IDLE) {
-            Waveform_CycleCycles();
+    /* S2: 短按=切换周期数 / 长按>0.8s=编辑模式(仅IDLE) */
+    if (s2_last && !s2) { s2_press_ms = 0; }
+    if (!s2) {
+        Delay_ms(20);
+        s2_press_ms += 20;
+        if (s2_press_ms >= 800 && wave_cfg.state == STATE_IDLE) {
+            BEEP_ON; Delay_ms(100); BEEP_OFF;
+            g_edit_mode = 1;
+            g_edit_param = 0;
+            printf("编辑模式: T1=%.1f\r\n", wave_cfg.T1);
+            s2_last = 0;
         }
+    }
+    if (!s2_last && s2) {
+        if (s2_press_ms < 800 && s2_press_ms > 0) {
+            if (wave_cfg.state == STATE_IDLE && !g_edit_mode)
+                Waveform_CycleCycles();
+        }
+        s2_press_ms = 0;
     }
     s2_last = s2;
 }

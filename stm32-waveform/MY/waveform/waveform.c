@@ -39,6 +39,10 @@ u32  g_cycle_count    = 0;    /* 已完成周期数 */
 u8   g_pwm_tick       = 0;    /* LED2 PWM计数器 0~99 */
 u8   g_sample_tick    = 0;    /* 采样计数器 0~99(每100ms写缓冲) */
 
+/* 参数编辑模式 */
+u8 g_edit_mode  = 0;    /* 0=正常模式, 1=参数编辑模式 */
+u8 g_edit_param = 0;    /* 0=T1, 1=T2, 2=Ux */
+
 /*===========================================================================
  * 内部函数 — 预计算
  *===========================================================================*/
@@ -214,6 +218,52 @@ void Waveform_CycleCycles(void)
 {
     wave_cfg.cycles = (wave_cfg.cycles % 4) + 1;
     printf("周期数: %d\r\n", wave_cfg.cycles);
+}
+
+/*-------------------------------------------------------------------------------
+函数名称：Waveform_CycleEditParam
+函数功能：在编辑模式下循环切换当前编辑参数 T1→T2→Ux→T1
+-------------------------------------------------------------------------------*/
+void Waveform_CycleEditParam(void)
+{
+    g_edit_param = (g_edit_param + 1) % 3;
+    printf("编辑参数: %s\r\n",
+           g_edit_param == 0 ? "T1" : (g_edit_param == 1 ? "T2" : "Ux"));
+}
+
+/*-------------------------------------------------------------------------------
+函数名称：Waveform_AdjustParam
+函数功能：在编辑模式下调整当前选中的参数
+输入参数：delta - 调整量（T1/T2精度0.1s, Ux精度0.1V）
+-------------------------------------------------------------------------------*/
+void Waveform_AdjustParam(float delta)
+{
+    switch (g_edit_param) {
+        case 0: /* T1: 1.0~5.0s, 步进0.1s */
+            wave_cfg.T1 += delta;
+            if (wave_cfg.T1 < 1.0f)  wave_cfg.T1 = 1.0f;
+            if (wave_cfg.T1 > 5.0f)  wave_cfg.T1 = 5.0f;
+            printf("T1 = %.1fs\r\n", wave_cfg.T1);
+            break;
+        case 1: /* T2: 1.0~5.0s, 步进0.1s */
+            wave_cfg.T2 += delta;
+            if (wave_cfg.T2 < 1.0f)  wave_cfg.T2 = 1.0f;
+            if (wave_cfg.T2 > 5.0f)  wave_cfg.T2 = 5.0f;
+            printf("T2 = %.1fs\r\n", wave_cfg.T2);
+            break;
+        case 2: /* Ux: 1.0~3.0V, 步进0.1V */
+            wave_cfg.Ux += delta;
+            if (wave_cfg.Ux < 1.0f)  wave_cfg.Ux = 1.0f;
+            if (wave_cfg.Ux > 3.0f)  wave_cfg.Ux = 3.0f;
+            printf("Ux = %.1fV\r\n", wave_cfg.Ux);
+            break;
+    }
+    Waveform_ApplyConfig();
+    /* 清零缓冲区避免旧数据混淆 */
+    memset(&wave_buf, 0, sizeof(wave_buf));
+    wave_buf.head  = 0;
+    wave_buf.count = 0;
+    g_sample_tick  = 0;
 }
 
 /*===========================================================================
@@ -410,17 +460,38 @@ void Waveform_DrawStatus(u16 x, u16 y)
     LCD_ShowString(x + 200, y + 5, 80, 16, 16, (u8*)state_str);
     POINT_COLOR = BLACK;
 
-    sprintf(buf, "T1=%.1fs T2=%.1fs Ux=%.1fV",
-            wave_cfg.T1, wave_cfg.T2, wave_cfg.Ux);
-    LCD_ShowString(x + 5, y + 25, 280, 16, 16, (u8*)buf);
+    /* 参数行 — 编辑模式下高亮当前参数 */
+    if (g_edit_mode) {
+        char buf_t1[16], buf_t2[16], buf_ux[16];
+        sprintf(buf_t1, "T1=%.1fs", wave_cfg.T1);
+        sprintf(buf_t2, "T2=%.1fs", wave_cfg.T2);
+        sprintf(buf_ux, "Ux=%.1fV", wave_cfg.Ux);
+
+        POINT_COLOR = (g_edit_param == 0) ? RED : BLACK;
+        LCD_ShowString(x + 5,  y + 25, 70, 16, 16, (u8*)buf_t1);
+        POINT_COLOR = (g_edit_param == 1) ? RED : BLACK;
+        LCD_ShowString(x + 80, y + 25, 70, 16, 16, (u8*)buf_t2);
+        POINT_COLOR = (g_edit_param == 2) ? RED : BLACK;
+        LCD_ShowString(x + 155, y + 25, 70, 16, 16, (u8*)buf_ux);
+        POINT_COLOR = BLACK;
+    } else {
+        sprintf(buf, "T1=%.1fs T2=%.1fs Ux=%.1fV",
+                wave_cfg.T1, wave_cfg.T2, wave_cfg.Ux);
+        LCD_ShowString(x + 5, y + 25, 280, 16, 16, (u8*)buf);
+    }
 
     sprintf(buf, "Cycle: %d/%d  Buf: %d/%d",
             wave_cfg.current_cycle + 1, wave_cfg.cycles,
             wave_buf.count, WAVE_BUF_SIZE);
     LCD_ShowString(x + 5, y + 45, 280, 16, 16, (u8*)buf);
 
-    LCD_ShowString(x + 5, y + 65, 280, 16, 12,
-        (u8*)"S1:Type S2:Cyc S3:Pause S4:Start/Stop");
+    if (g_edit_mode) {
+        LCD_ShowString(x + 5, y + 65, 280, 16, 12,
+            (u8*)"[EDIT] S1:Next S3:-0.1 S4:+0.1 S2:Exit");
+    } else {
+        LCD_ShowString(x + 5, y + 65, 280, 16, 12,
+            (u8*)"S1:Type S2:Cyc(hold=Edit) S3:Pause S4:Start/Stop");
+    }
 }
 
 void Waveform_ScrollLogo(void)
